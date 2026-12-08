@@ -52,8 +52,15 @@ const config: Config = {
       // Две гарнитуры с разными ролями: Unbounded — широкий заголовочный,
       // Onest — текст и интерфейс.
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        heading: ["var(--font-heading)", "var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "var(--font-sans-cyr)", "system-ui", "sans-serif"],
+        heading: [
+          "var(--font-heading)",
+          "var(--font-heading-cyr)",
+          "var(--font-sans)",
+          "var(--font-sans-cyr)",
+          "system-ui",
+          "sans-serif",
+        ],
       },
       letterSpacing: {
         tight: "-0.02em",

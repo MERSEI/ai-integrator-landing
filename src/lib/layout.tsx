@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Onest, Unbounded } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import GoogleAdsTag from "@/components/GoogleAdsTag";
@@ -19,20 +19,44 @@ export const SITE_URL = "https://ai-integrator-landing.vercel.app";
 
 /**
  * Onest — текст и интерфейс, Unbounded — заголовки (токен `font-heading`).
- * Широкий Unbounded держит характер «доски задач», Onest остаётся читаемым
- * в формах и демо-инструментах.
+ *
+ * Шрифты лежат в репозитории (src/fonts, OFL), а не тянутся из Google Fonts
+ * при сборке: на Vercel загрузчик next/font/google падал на Unbounded
+ * («Cannot read properties of null (reading '1')») и валил деплой.
+ * next/font/local не умеет unicode-range на файл, поэтому latin и cyrillic —
+ * отдельные гарнитуры, а склеивает их стек font-family в tailwind.config.ts:
+ * глифов кириллицы нет в latin-файле, и браузер берёт их из второго.
  */
-export const sans = Onest({
-  subsets: ["latin", "cyrillic"],
+export const sans = localFont({
+  src: "../fonts/onest-latin.woff2",
+  weight: "100 900",
   variable: "--font-sans",
   display: "swap",
+  adjustFontFallback: false,
 });
 
-export const heading = Unbounded({
-  subsets: ["latin", "cyrillic"],
-  weight: ["500", "600", "700"],
+export const sansCyr = localFont({
+  src: "../fonts/onest-cyrillic.woff2",
+  weight: "100 900",
+  variable: "--font-sans-cyr",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+export const heading = localFont({
+  src: "../fonts/unbounded-latin.woff2",
+  weight: "200 900",
   variable: "--font-heading",
   display: "swap",
+  adjustFontFallback: false,
+});
+
+export const headingCyr = localFont({
+  src: "../fonts/unbounded-cyrillic.woff2",
+  weight: "200 900",
+  variable: "--font-heading-cyr",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 export function buildMetadata(locale: Locale): Metadata {
@@ -161,7 +185,7 @@ export function LocaleRoot({
   children: React.ReactNode;
 }) {
   return (
-    <html lang={getContent(locale).htmlLang} className={`${sans.variable} ${heading.variable}`}>
+    <html lang={getContent(locale).htmlLang} className={`${sans.variable} ${sansCyr.variable} ${heading.variable} ${headingCyr.variable}`}>
       <body>
         <script
           type="application/ld+json"

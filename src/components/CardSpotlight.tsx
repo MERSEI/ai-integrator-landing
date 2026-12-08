@@ -43,7 +43,7 @@ export default function CardSpotlight({
         style={{
           opacity: visible ? 1 : 0,
           background:
-            "radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(129,140,248,0.14), transparent 70%)",
+            "radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(233,207,74,0.10), transparent 70%)",
         }}
       />
       {children}

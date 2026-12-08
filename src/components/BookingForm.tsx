@@ -30,7 +30,7 @@ const inputClass =
 /** Общий вид «чипа»-переключателя: дни, слоты и каналы связи выглядят одинаково. */
 function chipClass(selected: boolean): string {
   return selected
-    ? "bg-accent font-medium text-white"
+    ? "bg-accent font-medium text-dark"
     : "border border-white/10 text-primary hover:border-accent/60 hover:bg-accent/10";
 }
 

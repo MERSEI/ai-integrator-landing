@@ -1,5 +1,6 @@
 import Reveal from "./Reveal";
 import CtaTabs from "./CtaTabs";
+import FinalTodo from "./FinalTodo";
 import TelegramButton from "./TelegramButton";
 import { CONTACTS, getContent } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
@@ -28,8 +29,11 @@ export default function FinalCTASection({ locale }: { locale: Locale }) {
           </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-8 flex w-full justify-center">
-          <CtaTabs locale={locale} cta={t.cta} source="final-cta" />
+        {/* Последний пункт списка дел, начатого на первом экране. */}
+        <Reveal delay={0.1} className="mt-10 flex w-full justify-center">
+          <FinalTodo title={t.todoTitle} item={t.todoItem} doneLabel={t.todoDone}>
+            <CtaTabs locale={locale} cta={t.cta} source="final-cta" />
+          </FinalTodo>
         </Reveal>
 
         <Reveal delay={0.2}>

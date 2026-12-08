@@ -175,6 +175,17 @@ export type Content = {
     /** Разделитель между формой и кнопкой Telegram: «или». */
     orLabel: string;
     trust: string[];
+    /**
+     * Главный визуал первого экрана: список дел владельца, который закрывают
+     * инструменты. Это пример дня, а не отчёт клиента — так и подписан.
+     */
+    todo: {
+      title: string;
+      note: string;
+      /** slug — страница демо инструмента в /apps. */
+      items: { task: string; tool: string; slug: string; time: string }[];
+      footer: string;
+    };
   };
 
   /** Полоса фактов сразу под hero — без выдуманных цифр, только проверяемое. */
@@ -196,6 +207,20 @@ export type Content = {
     items: string[];
     boxTitle: string;
     boxItems: string[];
+    /**
+     * Интерактивный список болей: по клику пункт вычёркивается, а инструмент,
+     * который его закрывает, попадает в план справа. fixes идёт параллельно items.
+     */
+    fixes: { tool: string; slug: string }[];
+    hint: string;
+    fixedBy: string;
+    /** {done} и {total} — счётчик вычеркнутого. */
+    counter: string;
+    planTitle: string;
+    planEmpty: string;
+    /** {tool} — название инструмента. */
+    planItem: string;
+    planCta: string;
   };
 
   features: {
@@ -215,6 +240,9 @@ export type Content = {
     steps: Step[];
     outroLead: string;
     outroAccent: string;
+    /** Шкала времени по скроллу: подписи и единица часов. */
+    clockLabel: string;
+    hoursUnit: string;
   };
 
   results: {
@@ -323,6 +351,10 @@ export type Content = {
     contactLead: string;
     emailLabel: string;
     phoneLabel: string;
+    /** Последний пункт списка дел: отмечается, когда посетитель начинает заполнять форму. */
+    todoTitle: string;
+    todoItem: string;
+    todoDone: string;
   };
 
   /** Мини-плейграунд агента прямо на лендинге. */

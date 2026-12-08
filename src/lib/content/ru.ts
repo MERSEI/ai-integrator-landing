@@ -223,6 +223,18 @@ export const ru: Content = {
       "Не нужна кредитная карта",
       "Бесплатный анализ под клиента — созвон 15 минут или разбор письмом",
     ],
+    todo: {
+      title: "Дела на сегодня",
+      note: "Пример дня с AI Integrator",
+      items: [
+        { task: "Найти людей, которые прямо сейчас ищут ваш продукт", tool: "LeadRadar", slug: "leadradar", time: "4 мин" },
+        { task: "Написать 40 холодных писем, каждое под человека", tool: "ColdMessage Pro", slug: "coldmessage", time: "6 мин" },
+        { task: "Разобрать входящие и ответить на простые", tool: "InboxZero", slug: "inboxzero", time: "2 мин" },
+        { task: "Напомнить тем, кто молчит с прошлой недели", tool: "FollowUpBot", slug: "followupbot", time: "1 мин" },
+        { task: "Понять, где теряются деньги", tool: "BizDoctor", slug: "bizdoctor", time: "8 мин" },
+      ],
+      footer: "Осталось вам: созвониться с тремя тёплыми лидами",
+    },
   },
 
   trustBar: {
@@ -309,6 +321,20 @@ export const ru: Content = {
       "CRM хранит работу, а не делает её: это место для данных, а не исполнитель",
       "Свой разработчик — это месяцы и зарплата, а не одно внедрение",
     ],
+    fixes: [
+      { tool: "LeadRadar", slug: "leadradar" },
+      { tool: "ObjectionKiller", slug: "objectionkiller" },
+      { tool: "PersonaChannel", slug: "personachannel" },
+      { tool: "BizDoctor", slug: "bizdoctor" },
+      { tool: "ColdMessage Pro", slug: "coldmessage" },
+    ],
+    hint: "Отметьте то, что про вас",
+    fixedBy: "Закроет",
+    counter: "Отмечено {done} из {total}",
+    planTitle: "Ваш план внедрения",
+    planEmpty: "Отметьте слева, что болит, и здесь появится список инструментов под ваш бизнес.",
+    planItem: "Подключить {tool}",
+    planCta: "Обсудить этот план",
   },
 
   features: {
@@ -359,6 +385,8 @@ export const ru: Content = {
     ],
     outroLead: "Через 72 часа у вас работающий инструмент — ",
     outroAccent: "без разработчиков, без хаоса.",
+    clockLabel: "С момента заявки прошло",
+    hoursUnit: "ч",
   },
 
   results: {
@@ -623,6 +651,9 @@ export const ru: Content = {
     contactLead: "Или напишите нам: Telegram",
     emailLabel: "Email",
     phoneLabel: "Телефон",
+    todoTitle: "Последнее дело в списке",
+    todoItem: "Оставить заявку на бесплатный аудит",
+    todoDone: "Почти готово: осталось нажать кнопку",
   },
 
   liveDemo: {

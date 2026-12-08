@@ -76,7 +76,7 @@ export default function PricingSection({ locale }: { locale: Locale }) {
                     }`}
                   >
                     {tier.popular && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-0.5 text-xs font-semibold text-dark">
                         {t.popularBadge}
                       </span>
                     )}

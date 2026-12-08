@@ -1,80 +1,68 @@
 import CtaTabs from "./CtaTabs";
-import HeroScene3D from "./art/HeroScene3D";
-import HeroTexture from "./art/HeroTexture";
-import ScenarioFlow from "./ScenarioFlow";
+import HeroTodo from "./HeroTodo";
 import TelegramButton from "./TelegramButton";
 import { getContent } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { FiCheck } from "./icons";
 
+/**
+ * Первый экран v3. Вместо декоративного фона (плёнка, 3D-сцена, граф
+ * сценариев) — предметный образ: список дел владельца, который закрывают
+ * инструменты. Слева обещание и форма, справа — то, как это выглядит в день.
+ * Граф сценариев (ScenarioFlow) и фоновые слои остались в репозитории.
+ */
 export default function HeroSection({ locale }: { locale: Locale }) {
   const t = getContent(locale).hero;
+  const words = t.headingLead.split(" ");
+  const leadFirst = words.slice(0, 2).join(" ");
+  const leadRest = words.slice(2).join(" ");
 
   return (
     <section className="relative overflow-hidden bg-dark pt-[72px]">
-      {/* Фон первого экрана: свечение из-под шапки плюс векторная фактура —
-          полосы света и зерно. Заменяет видео-фон и дрейфующие блобы, страница
-          легче на 2.8MB, а фактура добавляет ещё около килобайта. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,rgba(79,70,229,0.30),transparent_72%)]"
-        aria-hidden="true"
-      />
-      <HeroTexture />
-      <HeroScene3D />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-        aria-hidden="true"
-      />
+      <div className="container-section grid grid-cols-[minmax(0,1fr)] items-start gap-12 pb-20 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
+        <div>
+          {/* Заголовок сплошным цветом: градиент по тексту рвётся на переносах. */}
+          <h1 className="font-heading text-[30px] font-semibold leading-[1.12] tracking-tight text-primary sm:text-[40px] xl:text-[44px]">
+            {/* Первые два слова («16 AI-инструментов») держим вместе от sm и выше:
+                широкий Unbounded иначе отрывает «16» или «AI-». На телефоне строка
+                уже экрана, поэтому там перенос разрешён. */}
+            <span className="sm:whitespace-nowrap">{leadFirst}</span>{" "}
+            {leadRest}
+            {t.headingAccent}
+          </h1>
 
-      <div className="container-section relative flex flex-col items-center pb-24 pt-14 text-center sm:pb-28 sm:pt-20">
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-primary-light">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-pulse-dot rounded-full bg-success" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
-          </span>
-          {t.badge}
-        </p>
+          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-primary-light">
+            {t.subtitle}
+          </p>
 
-        {/* Заголовок сплошным цветом: градиент по тексту рвётся на переносах —
-            каждая строка показывает свой кусок и последняя уходит в серый. */}
-        <h1 className="mt-7 max-w-3xl font-heading text-4xl font-semibold leading-[1.08] tracking-tighter text-primary sm:text-5xl lg:text-[56px]">
-          {t.headingLead}
-          {t.headingAccent}
-        </h1>
+          <div className="mt-8 max-w-[34rem]">
+            <CtaTabs locale={locale} cta={t.cta} source="hero" compact />
+          </div>
 
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-secondary">
-          {t.subtitle}
-        </p>
+          {/* Второй путь конверсии: кто не оставляет email — пишет в личку. */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <span className="text-sm text-secondary">{t.orLabel}</span>
+            <TelegramButton label={t.telegramCta} source="hero" />
+            <a
+              href="#results"
+              className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary-light underline decoration-white/25 underline-offset-4 transition-colors hover:text-primary hover:decoration-accent"
+            >
+              {t.secondaryCta}
+            </a>
+          </div>
 
-        <div className="mt-9 w-full">
-          <CtaTabs locale={locale} cta={t.cta} source="hero" />
+          <ul className="mt-7 grid gap-2 text-sm text-secondary">
+            {t.trust.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <FiCheck className="mt-0.5 shrink-0 text-success" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Второй путь конверсии: кто не оставляет email — пишет в личку. */}
-        <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <span className="text-sm text-secondary">{t.orLabel}</span>
-          <TelegramButton label={t.telegramCta} source="hero" />
-        </div>
-
-        <a
-          href="#results"
-          className="mt-5 text-sm font-medium text-primary-light transition-colors hover:text-white"
-        >
-          {t.secondaryCta}
-        </a>
-
-        <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-secondary">
-          {t.trust.map((item) => (
-            <li key={item} className="flex items-center gap-1.5">
-              <FiCheck className="text-success" aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        {/* Центральный визуал первого экрана: цепочка живого сценария. */}
-        <div className="mt-16 w-full text-left">
-          <ScenarioFlow locale={locale} />
+        <div className="lg:pt-2">
+          <HeroTodo locale={locale} />
         </div>
       </div>
     </section>

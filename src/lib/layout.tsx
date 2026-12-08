@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Onest, Unbounded } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import GoogleAdsTag from "@/components/GoogleAdsTag";
@@ -18,16 +18,20 @@ const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 export const SITE_URL = "https://ai-integrator-landing.vercel.app";
 
 /**
- * Одна гарнитура на весь сайт: заголовки отличаются трекингом и весом, а не
- * второй гарнитурой. Заодно минус один шрифтовой запрос.
- *
- * Manrope вместо Inter: та же читаемость в тексте, но геометричные, чуть
- * более широкие формы заголовков ближе к премиальному тех-бренду, который
- * задаёт кинематографичная 3D-сцена на первом экране.
+ * Onest — текст и интерфейс, Unbounded — заголовки (токен `font-heading`).
+ * Широкий Unbounded держит характер «доски задач», Onest остаётся читаемым
+ * в формах и демо-инструментах.
  */
-export const sans = Manrope({
+export const sans = Onest({
   subsets: ["latin", "cyrillic"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+export const heading = Unbounded({
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -157,7 +161,7 @@ export function LocaleRoot({
   children: React.ReactNode;
 }) {
   return (
-    <html lang={getContent(locale).htmlLang} className={sans.variable}>
+    <html lang={getContent(locale).htmlLang} className={`${sans.variable} ${heading.variable}`}>
       <body>
         <script
           type="application/ld+json"

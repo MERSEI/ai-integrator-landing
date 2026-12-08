@@ -12,7 +12,7 @@ body {
 }
 
 ::selection {
-  @apply bg-accent text-white;
+  @apply bg-accent text-dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -90,7 +90,7 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 font-medium text-white transition-colors duration-200 ease-premium hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark disabled:opacity-50 disabled:hover:bg-accent;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 font-semibold text-dark transition-colors duration-200 ease-premium hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark disabled:opacity-50 disabled:hover:bg-accent;
     height: fit-content;
   }
 
@@ -107,7 +107,7 @@ body {
   }
 
   .section-title {
-    @apply font-heading text-3xl font-semibold tracking-tighter text-primary sm:text-4xl;
+    @apply font-heading text-[28px] font-semibold leading-[1.12] tracking-tight text-primary sm:text-[40px];
   }
 
   /**
@@ -154,4 +154,238 @@ textarea::-webkit-scrollbar-track {
 textarea::-webkit-scrollbar-thumb {
   border-radius: 100px;
   background-color: rgba(255, 255, 255, 0.18);
+}
+
+/**
+ * Плёночная фактура первого экрана (src/components/art/HeroTexture.tsx).
+ *
+ * Три независимых движения: полосы едут (transform), слой мерцает (opacity),
+ * зерно дёргается кадрами. Всё — свойства композитора, слои не перерисовывают
+ * страницу. Шаг сдвига задаётся из компонента через --film-step и равен шагу
+ * между полосами, поэтому конец цикла совпадает с началом.
+ */
+@keyframes hero-film-run {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--film-step));
+  }
+}
+
+.hero-film-run {
+  animation: hero-film-run var(--film-duration, 30s) linear infinite;
+}
+
+/* Мерцание лампы: неровное и мелкое. Плавный fade выдал бы CSS, а не плёнку. */
+@keyframes hero-film-flicker {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  6% {
+    opacity: 0.62;
+  }
+  9% {
+    opacity: 0.88;
+  }
+  38% {
+    opacity: 0.72;
+  }
+  41% {
+    opacity: 0.95;
+  }
+  63% {
+    opacity: 0.68;
+  }
+  85% {
+    opacity: 0.84;
+  }
+}
+
+.hero-film-flicker {
+  animation: hero-film-flicker 7s steps(1, end) infinite;
+}
+
+/* Зерно живёт, только когда прыгает целыми кадрами: сдвиг кратен не шагу
+   плитки (120), иначе рисунок вернулся бы сам в себя и дрожание пропало. */
+@keyframes hero-film-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-37px, 22px);
+  }
+  40% {
+    transform: translate(29px, -41px);
+  }
+  60% {
+    transform: translate(-13px, -18px);
+  }
+  80% {
+    transform: translate(44px, 31px);
+  }
+}
+
+.hero-film-grain {
+  animation: hero-film-grain 0.9s steps(1, end) infinite;
+}
+
+/* Царапина: почти всё время её нет, изредка проходит пара «кадров». */
+@keyframes hero-film-scratch {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  4% {
+    opacity: 0.1;
+  }
+  7% {
+    opacity: 0;
+    transform: translateX(420px);
+  }
+  46% {
+    opacity: 0;
+    transform: translateX(760px);
+  }
+  49% {
+    opacity: 0.07;
+  }
+  52% {
+    opacity: 0;
+    transform: translateX(980px);
+  }
+}
+
+.hero-film-scratch {
+  opacity: 0;
+  animation: hero-film-scratch 13s steps(1, end) infinite;
+}
+
+/* Со включённым «меньше движения» глобальное правило выше обрывает анимации на
+   первом кадре — фактура остаётся статичной, как была до этого. */
+
+/**
+ * Список дел первого экрана (src/components/HeroTodo.tsx) — единственная
+ * оркестрованная анимация страницы. Пункты закрываются по очереди: галочка,
+ * маркерная полоса через текст, затем инструмент и время. Маркер — фон
+ * инлайн-строки с box-decoration-break, поэтому он проходит и по переносам.
+ */
+.todo-task {
+  background-image: linear-gradient(transparent 44%, rgba(233, 207, 74, 0.9) 44%, rgba(233, 207, 74, 0.9) 90%, transparent 90%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: todo-mark 0.45s cubic-bezier(0.3, 0.7, 0.2, 1) calc(0.6s + var(--i) * 0.42s) both;
+}
+
+@keyframes todo-mark {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.todo-box {
+  animation: todo-box 0.2s ease-out calc(0.45s + var(--i) * 0.42s) both;
+}
+
+@keyframes todo-box {
+  from {
+    background-color: transparent;
+    color: transparent;
+  }
+  to {
+    background-color: #0f1c18;
+    color: #e9cf4a;
+  }
+}
+
+.todo-meta {
+  animation: todo-meta 0.3s ease-out calc(0.85s + var(--i) * 0.42s) both;
+}
+
+@keyframes todo-meta {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Глобальное правило «меньше движения» обрывает анимации на первом кадре,
+   а первый кадр здесь — пустой список. Показываем итог сразу. */
+@media (prefers-reduced-motion: reduce) {
+  .todo-task,
+  .todo-box,
+  .todo-meta {
+    animation: none;
+  }
+  .todo-box {
+    background-color: #0f1c18;
+    color: #e9cf4a;
+  }
+}
+
+/**
+ * Маркер-вычёркивание по действию (ProblemsChecklist): та же полоса, что в
+ * списке первого экрана, но через transition — она отвечает на клик и
+ * сматывается обратно, если пункт сняли.
+ */
+.marker-strike {
+  background-image: linear-gradient(transparent 44%, rgba(233, 207, 74, 0.32) 44%, rgba(233, 207, 74, 0.32) 90%, transparent 90%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.marker-strike-on {
+  background-size: 100% 100%;
+}
+
+/* Пункт плана появляется коротким подъёмом — показывает, что добавилось. */
+.plan-item-in {
+  animation: todo-meta 0.25s ease-out both;
+}
+
+/* Шкала 72 часов (HowItWorksTimeline): ширину заливки задаёт скролл через
+   --p, сама заливка — transform, без перерисовки раскладки. */
+.clock-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+
+/* Последний пункт списка в финальном CTA отмечается, когда посетитель
+   начинает заполнять форму. */
+.final-todo .todo-final-text {
+  background-image: linear-gradient(transparent 44%, rgba(233, 207, 74, 0.9) 44%, rgba(233, 207, 74, 0.9) 90%, transparent 90%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.final-todo[data-done="true"] .todo-final-text {
+  background-size: 100% 100%;
+  color: #0f1c18;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-strike,
+  .final-todo .todo-final-text {
+    transition: none;
+  }
+  .plan-item-in {
+    animation: none;
+  }
 }

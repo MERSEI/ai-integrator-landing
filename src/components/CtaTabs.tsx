@@ -58,7 +58,7 @@ export default function CtaTabs({
             onClick={() => setTab(key)}
             className={`flex min-h-9 items-center gap-2 rounded-full px-4 text-sm transition-colors duration-200 ease-premium ${
               tab === key
-                ? "bg-accent font-medium text-white"
+                ? "bg-accent font-medium text-dark"
                 : "text-primary-light hover:text-primary"
             }`}
           >

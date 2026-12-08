@@ -49,10 +49,10 @@ export async function ogImage(locale: Locale) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          backgroundColor: "#020617",
+          backgroundColor: "#0F1C18",
           // Те же свечения, что на лендинге: indigo сверху, emerald снизу.
           backgroundImage:
-            "radial-gradient(950px 560px at 8% -12%, rgba(79,70,229,0.55), transparent 62%), radial-gradient(760px 520px at 108% 118%, rgba(16,185,129,0.34), transparent 62%)",
+            "radial-gradient(950px 560px at 8% -12%, rgba(233,207,74,0.55), transparent 62%), radial-gradient(760px 520px at 108% 118%, rgba(94,220,159,0.34), transparent 62%)",
           fontFamily: "Inter",
           color: "#F7F8F8",
         }}
@@ -60,8 +60,8 @@ export async function ogImage(locale: Locale) {
         <div style={{ display: "flex", alignItems: "center" }}>
           <svg width="46" height="46" viewBox="0 0 40 40" fill="none">
             <rect width="40" height="40" rx="11" fill="#F7F8F8" />
-            <path d="M20 10.5 28.5 27h-4.3L20 18.6 15.8 27h-4.3z" fill="#020617" />
-            <circle cx="20" cy="24.5" r="2.6" fill="#4F46E5" />
+            <path d="M20 10.5 28.5 27h-4.3L20 18.6 15.8 27h-4.3z" fill="#0F1C18" />
+            <circle cx="20" cy="24.5" r="2.6" fill="#E9CF4A" />
           </svg>
           <span style={{ marginLeft: 18, fontSize: 30, fontWeight: 600 }}>
             AI Integrator
@@ -104,8 +104,8 @@ export async function ogImage(locale: Locale) {
                 marginRight: 16,
                 padding: "11px 20px",
                 borderRadius: 999,
-                border: "1px solid rgba(129,140,248,0.4)",
-                backgroundColor: "rgba(79,70,229,0.16)",
+                border: "1px solid rgba(157,195,230,0.4)",
+                backgroundColor: "rgba(233,207,74,0.16)",
                 fontSize: 22,
                 color: "#C9CDD3",
                 whiteSpace: "nowrap",
@@ -117,7 +117,7 @@ export async function ogImage(locale: Locale) {
                   height: 9,
                   borderRadius: 999,
                   marginRight: 11,
-                  backgroundColor: i === 0 ? "#10B981" : "#818CF8",
+                  backgroundColor: i === 0 ? "#5EDC9F" : "#9DC3E6",
                 }}
               />
               {fact}

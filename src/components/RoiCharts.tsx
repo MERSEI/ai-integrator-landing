@@ -14,8 +14,8 @@ import type { Locale } from "@/lib/i18n";
  * палитры на тёмной поверхности (см. комментарий в tailwind.config.ts).
  */
 
-const SERIES_BENEFIT = "#6366F1";
-const SERIES_COST = "#0EA37A";
+const SERIES_BENEFIT = "#4FC38E";
+const SERIES_COST = "#9DC3E6";
 const MONTHS = 12;
 
 function formatMoney(value: number, locale: Locale) {
@@ -186,7 +186,7 @@ export default function RoiCharts({
                 cy={y(points[paybackMonths - 1].benefit)}
                 r={5}
                 fill={SERIES_BENEFIT}
-                stroke="#0F172A"
+                stroke="#152620"
                 strokeWidth={2}
               />
             </g>
@@ -220,7 +220,7 @@ export default function RoiCharts({
                 cy={y(hoverPoint.benefit)}
                 r={4}
                 fill={SERIES_BENEFIT}
-                stroke="#0F172A"
+                stroke="#152620"
                 strokeWidth={2}
               />
               <circle
@@ -228,7 +228,7 @@ export default function RoiCharts({
                 cy={y(hoverPoint.cost)}
                 r={4}
                 fill={SERIES_COST}
-                stroke="#0F172A"
+                stroke="#152620"
                 strokeWidth={2}
               />
             </g>

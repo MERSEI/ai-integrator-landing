@@ -223,6 +223,18 @@ export const en: Content = {
       "No credit card required",
       "Free analysis tailored to you — a 15-minute call or a written breakdown",
     ],
+    todo: {
+      title: "Today's to-do",
+      note: "A sample day with AI Integrator",
+      items: [
+        { task: "Find people who are looking for your product right now", tool: "LeadRadar", slug: "leadradar", time: "4 min" },
+        { task: "Write 40 cold emails, each one personal", tool: "ColdMessage Pro", slug: "coldmessage", time: "6 min" },
+        { task: "Sort the inbox and answer the easy ones", tool: "InboxZero", slug: "inboxzero", time: "2 min" },
+        { task: "Nudge everyone who went quiet last week", tool: "FollowUpBot", slug: "followupbot", time: "1 min" },
+        { task: "Find out where the money leaks", tool: "BizDoctor", slug: "bizdoctor", time: "8 min" },
+      ],
+      footer: "Left for you: call three warm leads",
+    },
   },
 
   trustBar: {
@@ -309,6 +321,20 @@ export const en: Content = {
       "A CRM stores the work, it doesn't do it: that's a place for data, not a worker",
       "Hiring a developer means months and a salary, not a single rollout",
     ],
+    fixes: [
+      { tool: "LeadRadar", slug: "leadradar" },
+      { tool: "ObjectionKiller", slug: "objectionkiller" },
+      { tool: "PersonaChannel", slug: "personachannel" },
+      { tool: "BizDoctor", slug: "bizdoctor" },
+      { tool: "ColdMessage Pro", slug: "coldmessage" },
+    ],
+    hint: "Tick the ones that sound like you",
+    fixedBy: "Fixed by",
+    counter: "{done} of {total} ticked",
+    planTitle: "Your rollout plan",
+    planEmpty: "Tick what hurts on the left, and the tools for your business will show up here.",
+    planItem: "Connect {tool}",
+    planCta: "Discuss this plan",
   },
 
   features: {
@@ -359,6 +385,8 @@ export const en: Content = {
     ],
     outroLead: "In 72 hours you have a working tool — ",
     outroAccent: "no developers, no chaos.",
+    clockLabel: "Time since you applied",
+    hoursUnit: "h",
   },
 
   results: {
@@ -623,6 +651,9 @@ export const en: Content = {
     contactLead: "Or reach out directly: Telegram",
     emailLabel: "Email",
     phoneLabel: "Phone",
+    todoTitle: "Last item on the list",
+    todoItem: "Request a free audit",
+    todoDone: "Almost done: just press the button",
   },
 
   liveDemo: {
